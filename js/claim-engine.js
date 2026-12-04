@@ -113,6 +113,15 @@
       case 'acc_y': return S.acc_y;
       case 'acc_m': return S.acc_m;
       case 'acc_d': return S.acc_d;
+      case 'acc_date_kr':
+        /* 사고일시가 한 칸으로 뚫린 서식(흥국화재) — '2026년 11월 28일' 한 줄로 */
+        var ay = String(S.acc_y || '').trim(), am = String(S.acc_m || '').trim(), ad = String(S.acc_d || '').trim();
+        if (!ay && !am && !ad) return '';
+        var kr = [];
+        if (ay) kr.push(ay + '년');
+        if (am) kr.push(parseInt(am, 10) + '월');
+        if (ad) kr.push(parseInt(ad, 10) + '일');
+        return kr.join(' ');
       case 'accident_place': return S.place;
       case 'accident_desc': return S.desc;
       case 'hospital': return S.hospital;
@@ -143,6 +152,7 @@
       if (k === 'med' && !!S.med !== !!v) return false;
       if (k === 'additional' && !!S.additional !== !!v) return false;
       if (k === 'other_ins' && !!S.other_ins !== !!v) return false;
+      if (k === 'same' && !!S.contractor_same !== !!v) return false;
       if (k === 'traffic' && (S.claim_type === 'traffic') !== !!v) return false;
       if (k === 'consent' && !(v === 'req' ? S.consent_req : S.consent_opt)) return false;
     }
@@ -393,7 +403,7 @@
         setText(r.b, digits.slice(6, 13), op.sz, op.w2 || 52);
         continue;
       }
-      var text = fieldVal(op.k);
+      var text = (op.lit != null) ? op.lit : fieldVal(op.k);   /* lit = 입력값이 아니라 서식에 늘 찍는 고정 글자 */
       if (op.yy && text && text.length > 2) text = text.slice(-2);
       setText(r.node, text, op.sz, op.w);
     }
