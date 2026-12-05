@@ -101,6 +101,20 @@ window.PORTAL_INSURERS = [
   "home": "https://www.heungkukfire.co.kr"
  },
  {
+  "id": "lotte",
+  "name": "롯데손해보험",
+  "short": "롯데손해",
+  "group": "손해보험",
+  "fax": "0507-333-9999",
+  "tel": "1588-3344",
+  "incall": "-",
+  "help": "1599-8260",
+  "portal": "https://lottero.lotteins.co.kr/ncrmwebroot/webfw/html/nawlogon.jsp",
+  "terms": "https://www.lotteins.co.kr/web/C/D/H/cdh170.jsp",
+  "claim": "https://www.lotteins.co.kr/web/C/D/C/cdc_claim_0502.jsp",
+  "home": "https://www.lotteins.co.kr"
+ },
+ {
   "id": "hana",
   "name": "하나손해보험",
   "short": "하나손해",
