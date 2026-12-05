@@ -161,14 +161,14 @@ window.PORTAL_INSURERS = [
   "name": "라이나손해보험",
   "short": "라이나손해",
   "group": "손해보험",
-  "fax": "02-6742-3992",
+  "fax": "02-2127-2308",
   "tel": "1566-5800",
   "incall": "1566-5800",
   "help": "02-6922-5100",
-  "portal": "https://ga.linagi.com/html/gap/GA/GAZ911M0.html",
-  "terms": "https://www.lina.co.kr/",
-  "claim": "https://www.lina.co.kr/",
-  "home": "https://www.lina.co.kr"
+  "portal": "https://ga.linagi.com/",
+  "terms": "https://www.chubb.com/kr-kr/",
+  "claim": "https://www.chubb.com/kr-kr/claims/individual-insurance-payment.html",
+  "home": "https://www.chubb.com/kr-kr"
  },
  {
   "id": "samsunglife",
