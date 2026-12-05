@@ -38,7 +38,7 @@
     1) https://vercel.com → Add New → Project → 폴더 업로드
     2) Framework: Other, Build 명령 없이 배포
 
-  ※ 전체 약 9.1MB(zip), 가장 큰 파일도 500KB 입니다(Cloudflare Pages 파일당 25MB 제한 여유).
+  ※ 전체 약 11MB(zip), 가장 큰 파일도 500KB 입니다(Cloudflare Pages 파일당 25MB 제한 여유).
 
 
 3. 사용 방법
