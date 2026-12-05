@@ -171,6 +171,20 @@ window.PORTAL_INSURERS = [
   "home": "https://www.chubb.com/kr-kr"
  },
  {
+  "id": "aig",
+  "name": "AIG손해보험",
+  "short": "AIG손해",
+  "group": "손해보험",
+  "fax": "02-2011-4607",
+  "tel": "1544-2792",
+  "incall": "-",
+  "help": "02-2260-6855",
+  "portal": "https://sso.aig.co.kr/",
+  "terms": "https://www.aig.co.kr/",
+  "claim": "https://www.aig.co.kr/wm/content.html?contentId=DPWMS406&menuId=MS406",
+  "home": "https://www.aig.co.kr/"
+ },
+ {
   "id": "samsunglife",
   "name": "삼성생명",
   "short": "삼성생명",

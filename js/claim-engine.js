@@ -114,6 +114,9 @@
       case 'sign_day': return String(S.sign_date || '').slice(8, 10);
       case 'contractor_name': return S.contractor_same ? S.name : S.cname;
       case 'contractor_rrn': return S.contractor_same ? S.rrn : S.crrn;
+      case 'claimant_rrn':
+        /* 보험금 수익자(청구권자)가 피보험자와 같을 때만 그 주민번호를 찍습니다 (AIG 서식) */
+        return (!S.claimant || S.claimant === S.name) ? S.rrn : '';
       case 'claimant': return S.claimant || S.name;
       case 'acc_y': return S.acc_y;
       case 'acc_m': return S.acc_m;
@@ -234,6 +237,14 @@
     }
     if (cur) lines.push(cur);
     return lines;
+  }
+
+  /* 마지막 줄이 칸 폭을 넘을 때: …를 붙여 잘라 냄 (op.clip 전용) */
+  function fitLine(text, maxW, sz) {
+    if (measure(text, sz) <= maxW) return text;
+    var t = text;
+    while (t.length > 1 && measure(t + '…', sz) > maxW) t = t.slice(0, -1);
+    return t + '…';
   }
 
   function buildPages() {
@@ -362,8 +373,19 @@
       var r = REF[i], op = r.op, ok = cond(op.if);
       if (r.kind === 'chk' || r.kind === 'wipe') { r.el.style.display = ok ? '' : 'none'; continue; }
       if (r.kind === 'para') {
-        var pl = ok ? wrapText(fieldVal(op.k), op.w, op.sz, r.nodes.length) : [];
-        for (var pi = 0; pi < r.nodes.length; pi++) setText(r.nodes[pi], pl[pi] || '', op.sz, op.w);
+        var pv = ok ? String(fieldVal(op.k) == null ? '' : fieldVal(op.k)).replace(/\s+/g, ' ').trim() : '';
+        var pl = pv ? wrapText(pv, op.w, op.sz, r.nodes.length) : [];
+        var psz = op.sz;
+        if (op.clip && pl.length) {
+          /* 좁은 칸(사고경위)에서 긴 글이 옆 칸으로 넘치지 않게: 글자를 줄여 맞추고,
+             최소 크기로도 안 들어가면 마지막 줄을 …로 자릅니다. */
+          while (psz > 5.2 && measure(pl[pl.length - 1], psz) > op.w) {
+            psz = Math.round((psz - 0.3) * 10) / 10;
+            pl = wrapText(pv, op.w, psz, r.nodes.length);
+          }
+          if (measure(pl[pl.length - 1], psz) > op.w) pl[pl.length - 1] = fitLine(pl[pl.length - 1], op.w, psz);
+        }
+        for (var pi = 0; pi < r.nodes.length; pi++) setText(r.nodes[pi], pl[pi] || '', psz, op.w);
         continue;
       }
       if (r.kind === 'digits') {

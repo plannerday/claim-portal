@@ -34,7 +34,7 @@
       });
     });
     const start = (location.hash || '').replace('#', '');
-    showTab(start === 'portal' ? 'portal' : 'claim');
+    showTab(start === 'claim' ? 'claim' : 'portal');   /* 첫 화면 = 전산 바로가기 */
   }
 
   /* ---------------- 전산 바로가기 (손해보험 / 생명보험 구분) ---------------- */
