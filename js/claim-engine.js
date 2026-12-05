@@ -96,6 +96,11 @@
       case 'hospital_only': return hospitalParts()[0];
       case 'hospital_full': return hospitalParts()[2];
       case 'hospital_dept': return hospitalParts()[1];
+      case 'hospital_dept_full':
+        /* 진료과목 칸에 '과'를 떼지 않고 그대로 (예별손해보험처럼 라벨이 '진료과목'인 서식) */
+        var hd = String(S.hospital || '').trim();
+        var md = hd.match(/^(\S.*?)\s+(\S*과)$/);
+        return md && md[2] ? md[2] : '';
       case 'insured_job': return S.job;
       case 'insured_phone': return S.phone;
       case 'insured_rrn': return S.rrn;
@@ -170,11 +175,12 @@
   /* ---------- 페이지 그리기 ---------- */
   var REF = [];
 
-  function mkText(x, y, sz, bg, bw) {
+  function mkText(x, y, sz, bg, bw, fill) {
     var t = document.createElementNS(SVGNS, 'text');
     t.setAttribute('x', x);
     t.setAttribute('y', y);
     t.setAttribute('font-size', sz);
+    if (fill) t.style.fill = fill;   /* op.fill: 남색 띠 위 흰 글씨처럼 서식 배경에 맞춰 찍을 때 */
     t.textContent = '';
     var box = null;
     if (bg) {
@@ -284,7 +290,7 @@
       return;
     }
     if (op.t === 'txt' || op.t === 'date') {
-      var n = mkText(op.x, op.y, op.sz, op.bg, op.bw);
+      var n = mkText(op.x, op.y, op.sz, op.bg, op.bw, op.fill);
       if (op.fw) n.el.setAttribute('font-weight', op.fw);
       if (n.bg) svg.appendChild(n.bg);
       svg.appendChild(n.el);
@@ -296,7 +302,7 @@
       var ns2 = [];
       var cnt = op.lines || 2;
       for (var li = 0; li < cnt; li++) {
-        var nl = mkText(op.x, op.y + li * (op.lh || op.sz * 1.25), op.sz, op.bg, op.bw);
+        var nl = mkText(op.x, op.y + li * (op.lh || op.sz * 1.25), op.sz, op.bg, op.bw, op.fill);
         if (op.fw) nl.el.setAttribute('font-weight', op.fw);
         if (nl.bg) svg.appendChild(nl.bg);
         svg.appendChild(nl.el);

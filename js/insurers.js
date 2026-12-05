@@ -115,6 +115,20 @@ window.PORTAL_INSURERS = [
   "home": "https://www.lotteins.co.kr"
  },
  {
+  "id": "yebyeol",
+  "name": "예별손해보험",
+  "short": "예별손해",
+  "group": "손해보험",
+  "fax": "0505-088-1646",
+  "tel": "1588-5959",
+  "incall": "1577-3777",
+  "help": "02-3788-2261",
+  "portal": "https://mganet.mggeneralins.com/",
+  "terms": "https://www.yebyeol.co.kr/PB031010DM.scp?menuId=MN0803001",
+  "claim": "https://www.yebyeol.co.kr/RW191010MM.scp?menuId=MN5105002",
+  "home": "https://www.yebyeol.co.kr/"
+ },
+ {
   "id": "hana",
   "name": "하나손해보험",
   "short": "하나손해",
