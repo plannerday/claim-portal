@@ -5357,20 +5357,11 @@ window.CLAIM_FORMS = [
   "0": [
    {
     "t": "txt",
-    "k": "agent_contact_label",
+    "k": "agent_contact_line",
     "x": 368,
-    "y": 94.6,
-    "sz": 11,
-    "w": 190,
-    "fw": 700
-   },
-   {
-    "t": "txt",
-    "k": "agent_contact_tel",
-    "x": 368,
-    "y": 105.8,
-    "sz": 12.6,
-    "w": 190,
+    "y": 100.5,
+    "sz": 10.8,
+    "w": 194,
     "fw": 700
    },
    {
