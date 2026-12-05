@@ -760,7 +760,7 @@
     if (opn) opn.textContent = FORM.consentOpt || '';
     var orow = $('#claim-optRow');
     if (orow) orow.style.display = FORM.consentOpt ? '' : 'none';
-    document.title = FORM.name + ' 보험금 청구서 · 보험설계사 업무 포털';
+    document.title = FORM.name + ' 보험금 청구서 · 설계사데이';
   }
 
   /* ---------- 이벤트 ---------- */
